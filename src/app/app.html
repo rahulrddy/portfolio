@@ -38,7 +38,7 @@
       @for (metric of data.metrics; track metric.label; let i = $index) {
         <article class="metric-tile" [class.coverage-tile]="i === 2" (pointermove)="spotlight($event)" (pointerleave)="resetSpotlight($event)"><div class="metric-index">/ 0{{ i + 1 }}</div><strong>{{ metric.value }}</strong><h3>{{ metric.label }}</h3><p>{{ metric.detail }}</p>
           @if(i === 2) {
-            <div class="coverage-comparison" aria-label="Unit-test coverage before migration, 23 percent; after migration, 99 percent">
+            <div class="coverage-comparison" role="group" aria-label="Unit-test coverage before migration, 23 percent; after migration, 99 percent">
               <div><span>BEFORE</span><span>23%</span></div><div class="coverage-track"><i style="width:23%"></i></div>
               <div><span>AFTER</span><span>99%</span></div><div class="coverage-track after"><i style="width:99%"></i></div>
             </div>
@@ -83,7 +83,7 @@
             <span class="case-open" aria-hidden="true">+</span>
           </summary>
           <div class="case-content">
-            <div class="case-flow" aria-label="Illustrative high-level workflow">
+            <div class="case-flow" role="group" aria-label="Illustrative high-level workflow">
               <div class="eyebrow">CONCEPTUAL WORKFLOW / NOT PRODUCTION ARCHITECTURE</div>
               <div class="flow-nodes">
                 @for (node of item.system; track node; let idx = $index) {
@@ -97,7 +97,7 @@
               <div><h4>02 / Approach</h4><p>{{ item.approach }}</p></div>
               <div><h4>03 / Outcome</h4><p>{{ item.outcome }}</p></div>
             </div>
-            <div class="tag-list" aria-label="Technologies">
+            <div class="tag-list" role="group" aria-label="Technologies">
               @for (tech of item.stack; track tech) { <span>{{ tech }}</span> }
             </div>
           </div>
