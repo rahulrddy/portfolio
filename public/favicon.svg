@@ -1,21 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="bg" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#41d9ff"/>
-      <stop offset="1" stop-color="#57f3bf"/>
-    </linearGradient>
-  </defs>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bg)"/>
-  <rect x="6" y="6" width="52" height="52" rx="12" fill="none" stroke="#04111d" stroke-opacity="0.24" stroke-width="2"/>
-  <text
-    x="50%"
-    y="53%"
-    text-anchor="middle"
-    dominant-baseline="middle"
-    font-size="27"
-    font-family="Segoe UI, Arial, sans-serif"
-    font-weight="900"
-    letter-spacing="0.4"
-    fill="#04111d"
-  >RO</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="7" fill="#0a0a0c"/>
+  <path d="M7 7h22l12 12v22H19L7 29Z" fill="none" stroke="#c9fa77" stroke-width="2"/>
+  <path d="M14 34V14h12c4 0 7 3 7 7s-3 6-7 6H14m12 0 8 9" fill="none" stroke="#f4f4f6" stroke-width="2.5" stroke-linejoin="round"/>
 </svg>

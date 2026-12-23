@@ -64,6 +64,21 @@ while IFS= read -r asset; do
     esac
     grep -Ei "^content-type: $content_type" "$test_dir/headers" >/dev/null
     echo "Asset OK: $asset"
+    case "$asset" in
+        *.css*)
+            # Self-hosted fonts referenced by the production stylesheet must remain
+            # inside the subpath, and must be real WOFF2 bytes (not app-shell HTML).
+            grep -oE 'url\("\./media/[^"]+\.woff2"\)' "$test_dir/asset" \
+                | sed -E 's/^url\("\.\/([^"]+)"\)$/\1/' > "$test_dir/fonts"
+            test -s "$test_dir/fonts"
+            while IFS= read -r font; do
+                curl -fsS -D "$test_dir/headers" "$url/portfolio/$font" -o "$test_dir/font"
+                grep -Ei '^content-type: (font/woff2|application/font-woff2)' "$test_dir/headers" >/dev/null
+                [ "$(head -c 4 "$test_dir/font")" = 'wOF2' ]
+                echo "Font OK: $font"
+            done < "$test_dir/fonts"
+            ;;
+    esac
 done < "$test_dir/assets"
 
 docker exec "$container" nginx -t

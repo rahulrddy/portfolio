@@ -1,140 +1,118 @@
 import { Injectable } from '@angular/core';
-import type { EducationItem, ExperienceItem, ProjectItem, QuickStat, SkillGroup } from '../models';
 
-@Injectable({
-  providedIn: 'root'
-})
+export interface CaseStudy {
+  id: string;
+  label: string;
+  company: string;
+  title: string;
+  summary: string;
+  metric: string;
+  metricLabel: string;
+  problem: string;
+  approach: string;
+  outcome: string;
+  system: string[];
+  stack: string[];
+}
+
+@Injectable({ providedIn: 'root' })
 export class PortfolioDataService {
   readonly name = 'Rahul Origanti';
   readonly title = 'Senior Software Engineer';
-  readonly location = "O'Fallon, Missouri";
-  readonly summary =
-    'Senior full-stack software engineer with 10+ years of experience building secure, scalable digital platforms across payments, insurance, and investment domains. Specializes in Angular-driven UI development, API integration, and engineering practices that improve reliability, performance, and delivery velocity.';
-
+  readonly location = "O’Fallon, Missouri";
   readonly email = 'Rahul.origanti@gmail.com';
-  readonly phone = '636-317-3322';
-  readonly phoneHref = `tel:${this.phone.replace(/-/g, '')}`;
+  readonly github = 'https://github.com/rahulrddy';
+  readonly linkedin = 'https://www.linkedin.com/in/rahuloriganti/';
 
-  readonly quickStats: QuickStat[] = [
-    { value: '10+', label: 'Years in software engineering' },
-    { value: '2022-Present', label: 'Senior Engineer at Mastercard' },
-    { value: '5', label: 'Enterprise products delivered' }
+  readonly metrics = [
+    { value: '10+', label: 'Years in engineering', detail: 'Since 2016' },
+    { value: '6.5', label: 'Years in payments', detail: 'Across two Mastercard tenures' },
+    { value: '23 → 99%', label: 'Frontend unit-test coverage', detail: 'Jest migration; enforced in CI' },
+    { value: '03', label: 'Developer platforms', detail: 'Designed and built independently' }
   ];
 
-  readonly experience: ExperienceItem[] = [
+  readonly layers = [
+    { id: 'interface', label: 'Experience', detail: 'Angular · TypeScript · RxJS', description: 'Clear, accessible interactions that turn complex workflows into intuitive digital experiences.' },
+    { id: 'service', label: 'Service architecture', detail: 'Java · Spring Boot · REST', description: 'Explicit contracts and reliable services that connect product experiences with business capabilities.' },
+    { id: 'data', label: 'Data & trust', detail: 'Oracle · PostgreSQL · OAuth', description: 'Maintainable data layers and deliberate authentication boundaries, from the UI to the service.' },
+    { id: 'delivery', label: 'Engineering systems', detail: 'CI/CD · Playwright · Observability', description: 'Automated feedback, release safeguards and tools that let teams ship with confidence.' }
+  ];
+
+  // Public professional profile claims, summarized without internal implementation details.
+  readonly cases: CaseStudy[] = [
     {
-      role: 'Senior Software Engineer',
-      company: 'Mastercard',
-      location: "O'Fallon, Missouri",
-      period: '2022 - Present',
-      highlights: [
-        'Leading development for payment platform workflows with a focus on secure, resilient transaction experiences.',
-        'Designing Angular and API-first features that improve onboarding, account lifecycle, and operational efficiency.',
-        'Driving release quality with CI/CD practices, code standards, and close cross-functional collaboration.'
-      ],
-      stack: ['Angular', 'TypeScript', 'REST APIs', 'CI/CD', 'Security']
+      id: 'quality', label: '01 / ENGINEERING QUALITY', company: 'Mastercard',
+      title: 'Quality as a design constraint.',
+      summary: 'Turning a one-off testing improvement into a durable engineering standard.',
+      metric: '23 → 99%', metricLabel: 'Unit-test coverage',
+      problem: 'A legacy frontend test framework and low coverage made regression risk difficult to control.',
+      approach: 'Led the migration from Karma/Jasmine to Jest, added stable testing identifiers and built Playwright end-to-end coverage. Established the improved coverage threshold as a CI quality gate.',
+      outcome: 'Frontend unit-test coverage increased from 23% to 99%, with the threshold enforced by a failing build rather than a manual checklist.',
+      system: ['Angular UI', 'Jest + Playwright', 'CI quality gate'],
+      stack: ['Angular', 'TypeScript', 'Jest', 'Playwright', 'CI/CD']
     },
     {
-      role: 'Application Developer',
-      company: 'Nationwide Pet Insurance',
-      location: 'Brea, California',
-      period: '2019 - 2022',
-      highlights: [
-        'Created and maintained CI/CD pipelines using Azure DevOps Pipelines and Releases.',
-        'Built a Flutter mobile app for both Android and iOS.',
-        'Implemented centralized login with MFA and one-time passcode integration.',
-        'Developed APIGEE proxies with API key verification and OAuth2 security controls.'
-      ],
-      stack: ['Flutter', 'Azure DevOps', 'APIGEE', 'MFA', 'OAuth2']
+      id: 'platform', label: '02 / DEVELOPER EXPERIENCE', company: 'Mastercard',
+      title: 'Developer tooling that removes friction.',
+      summary: 'Three internal tools built around making engineers’ everyday work faster and more reliable.',
+      metric: '03', metricLabel: 'Platforms designed and built',
+      problem: 'Environment setup, access to realistic test data and engineering workflow coordination created repeated manual friction.',
+      approach: 'Designed and built self-service provisioning, repeatable test-data tooling, and a governed AI-assisted engineering platform. Emphasized clear interactions, human approval and auditable workflows.',
+      outcome: 'Provisioning went from days of setup to one action. Repeatable data preparation removed a longstanding development and QA bottleneck.',
+      system: ['Self-service UI', 'Governed workflow', 'Environment services'],
+      stack: ['Angular', 'Java', 'Spring Boot', 'Oracle', 'Jenkins']
     },
     {
-      role: 'Software Engineer',
-      company: 'Vanguard',
-      location: 'Charlotte, North Carolina',
-      period: '2019',
-      highlights: [
-        'Contributed to redesign of advisor web experiences using Angular.',
-        'Led dynamic analytics implementation using Adobe Experience Manager data layer events.',
-        'Supported migration efforts from monolith solutions to service-oriented cloud-ready architecture.'
-      ],
-      stack: ['Angular', 'AEM', 'Analytics', 'SOA']
+      id: 'payments', label: '03 / DIGITAL PAYMENTS', company: 'Mastercard',
+      title: 'A better journey into digital wallets.',
+      summary: 'Full-stack delivery for issuer-onboarding and digital payment enablement.',
+      metric: '6.5 yrs', metricLabel: 'Cumulative payments experience',
+      problem: 'Issuing banks need understandable, secure onboarding and configuration journeys for digital payments.',
+      approach: 'Delivered Angular interfaces, Java/Spring services and Oracle-backed workflows. Built customizable HTML5 Canvas card-art experiences and contributed to frontend modernization and accessibility efforts.',
+      outcome: 'Supported issuer onboarding and digital wallet configuration across two tenures on the same payments platform. No proprietary designs or system details are shown here.',
+      system: ['Issuer experience', 'Service contracts', 'Data + identity'],
+      stack: ['Angular', 'HTML5 Canvas', 'Java', 'Spring Boot', 'Oracle']
     },
     {
-      role: 'Software Developer',
-      company: 'Mastercard',
-      location: "O'Fallon, Missouri",
-      period: '2017 - 2019',
-      highlights: [
-        'Built digital wallet onboarding experiences with Angular and reusable TypeScript components.',
-        'Developed configurable digital card layouts using Canvas and HTML5.',
-        'Implemented reactive forms, custom validations, and cross-browser compatibility hardening.'
-      ],
-      stack: ['Angular', 'TypeScript', 'Canvas', 'HTML5', 'Reactive Forms']
+      id: 'insurance', label: '04 / PRODUCT MODERNIZATION', company: 'Nationwide Pet',
+      title: 'One product, web to mobile.',
+      summary: 'Modernizing the quote journey, service contracts and customer identity across channels.',
+      metric: '2', metricLabel: 'Mobile platforms released',
+      problem: 'Customer experiences depended on legacy AngularJS and SOAP contracts across web and mobile.',
+      approach: 'Migrated the quote website to Angular and services to REST; implemented centralized login with MFA and secure API proxies. Built the VetHelpline Flutter app and owned Azure DevOps build/release pipelines.',
+      outcome: 'Delivered modern web journeys and released VetHelpline on both iOS and Android, alongside the supporting delivery pipeline.',
+      system: ['Angular + Flutter', 'API gateway', 'REST services'],
+      stack: ['Angular', 'Flutter', 'Java', 'REST', 'APIGEE', 'Azure DevOps']
     },
     {
-      role: 'Software Developer Intern / Jr Web Developer',
-      company: 'Thermo Fisher Scientific',
-      location: 'San Diego, California',
-      period: '2016 - 2017',
-      highlights: [
-        'Learned and applied full software development lifecycle practices in agile teams.',
-        'Implemented features using JavaScript, Angular, Java, and SQL foundations.',
-        'Contributed to codebase modernization and issue resolution for production readiness.'
-      ],
-      stack: ['JavaScript', 'Angular', 'Java', 'SQL', 'Agile']
+      id: 'advisor', label: '05 / FINANCIAL EXPERIENCES', company: 'Vanguard',
+      title: 'Experience and insight, together.',
+      summary: 'Rebuilding advisor-facing web experiences with meaningful analytics.',
+      metric: 'AEM', metricLabel: 'Data-layer analytics',
+      problem: 'Advisor web experiences needed modernized delivery and analytics integration.',
+      approach: 'Rebuilt the financial-advisors website in Angular, led the Adobe Experience Manager data-layer analytics implementation and coordinated offshore delivery.',
+      outcome: 'Delivered Angular-based advisor experiences, analytics and cross-time-zone engineering coordination.',
+      system: ['Advisor interface', 'Analytics data layer', 'Delivery team'],
+      stack: ['Angular', 'Adobe Experience Manager', 'Analytics']
     }
   ];
 
-  readonly projects: ProjectItem[] = [
-    {
-      title: 'Payment Platform Modernization',
-      impact: 'Mastercard',
-      description:
-        'Built secure, API-driven payment workflows with stronger reliability and release quality across enterprise channels.'
-    },
-    {
-      title: 'Digital Wallet Onboarding Experience',
-      impact: 'Mastercard',
-      description:
-        'Delivered onboarding journeys and reusable front-end components that accelerated integration for wallet capabilities.'
-    },
-    {
-      title: 'Mobile Insurance Experience',
-      impact: 'Nationwide Pet Insurance',
-      description:
-        'Shipped a Flutter application for Android and iOS with CI/CD automation and identity-first authentication.'
-    }
+  readonly experience = [
+    { role: 'Senior Software Engineer', company: 'Mastercard', period: 'Mar 2022 — Present', focus: 'Payments • Developer experience • Quality', details: 'Full-stack payment enablement. Designed internal tooling, led frontend testing improvements, initiated Angular modernization and mentor engineers.' },
+    { role: 'Application Developer', company: 'Nationwide Pet', period: 'Aug 2019 — Mar 2022', focus: 'Insurance • Web + mobile • API security', details: 'Migrated AngularJS and SOAP experiences; built a Flutter app, centralized authentication and Azure DevOps pipelines.' },
+    { role: 'Software Engineer', company: 'Vanguard', period: 'May 2019 — Aug 2019', focus: 'Financial experiences • Analytics', details: 'Rebuilt advisor-facing Angular experiences, led AEM analytics and coordinated distributed delivery.' },
+    { role: 'Software Engineer', company: 'Mastercard', period: 'May 2017 — May 2019', focus: 'Digital payments • Canvas', details: 'Delivered Java, Spring, Oracle and Angular features including configurable digital wallet card-art layouts.' },
+    { role: 'Associate Software Engineer', company: 'Thermo Fisher Scientific', period: 'Nov 2016 — May 2017', focus: 'Scientific documents • UI', details: 'Built document processing and a customizable PDF reader for scientific technical documents.' }
   ];
 
-  readonly skills: SkillGroup[] = [
-    {
-      title: 'Frontend Engineering',
-      items: ['Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'Material Design']
-    },
-    {
-      title: 'Backend & API Security',
-      items: ['.NET Core', 'Java', 'SQL', 'REST APIs', 'APIGEE', 'OAuth2', 'MFA']
-    },
-    {
-      title: 'Cloud & Delivery',
-      items: ['Azure DevOps', 'AWS', 'CI/CD', 'Release Pipelines', 'Agile Delivery']
-    },
-    {
-      title: 'Analytics & Optimization',
-      items: ['Google Tag Manager', 'AEM Data Layer', 'Feature Rollouts', 'Performance Tuning']
-    }
+  readonly skills = [
+    { id: 'frontend', title: 'Frontend & UI craft', summary: 'Type-safe interfaces, reusable systems and accessible product experiences.', items: ['Angular', 'TypeScript', 'RxJS', 'JavaScript', 'HTML5', 'CSS', 'Flutter', 'Jest', 'Playwright', 'WCAG'] },
+    { id: 'architecture', title: 'Architecture & backend', summary: 'Reliable APIs, relational data and identity-focused integration.', items: ['Java', 'Spring Boot', 'Hibernate / JPA', 'REST', 'Oracle / PL/SQL', 'PostgreSQL', 'APIGEE', 'OAuth / OIDC', 'JWT', 'SAML'] },
+    { id: 'tooling', title: 'Tooling & cloud', summary: 'Repeatable delivery, developer tools and operational feedback.', items: ['Cloud Foundry', 'Docker', 'Jenkins', 'Azure DevOps', 'CI/CD', 'Flyway', 'Splunk', 'Dynatrace'] }
   ];
 
-  readonly education: EducationItem[] = [
-    {
-      degree: 'Master of Science, Computer and Information Sciences',
-      institution: 'San Francisco Bay University, Fremont, California',
-      period: '2014 - 2016'
-    },
-    {
-      degree: 'Bachelor of Science, Computer Science',
-      institution: 'Jawaharlal Nehru Technological University, Hyderabad, India',
-      period: '2010 - 2014'
-    }
+  readonly education = [
+    { degree: 'Master’s degree · Computer Science', institution: 'San Francisco Bay University' },
+    { degree: 'Bachelor’s degree · Computer Science', institution: 'JNTUH College of Engineering Hyderabad' }
   ];
 }
