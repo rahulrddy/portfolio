@@ -1,6 +1,6 @@
 # Rahul Origanti · Portfolio
 
-A statically prerendered Angular 21 portfolio driven by public professional-profile highlights, with responsive light/dark presentation, interactive engineering practice layers, case study disclosures and a filterable technology ecosystem.
+A statically prerendered Angular 21 editorial portfolio driven by public professional-profile highlights, with responsive light/dark presentation, interactive engineering practice layers, case study disclosures and a filterable technology ecosystem.
 
 ## Local development
 
@@ -8,10 +8,11 @@ Use Node.js 22 (the same major version as the NAS image).
 
 ```sh
 npm ci
-npm start
+npm run build -- --configuration production --base-href /portfolio/
+npm run preview
 ```
 
-Open the URL printed by Angular. The development base is the root path.
+Open the localhost URL printed by the preview server. This portfolio intentionally uses a build-time Angular renderer and a small native enhancement module; preview the generated static output rather than a client-only development shell.
 
 ## Production-path preview and testing
 
@@ -37,7 +38,7 @@ This suite verifies the real built app, prerendered HTML without JavaScript, res
 
 GitHub Actions builds and tests the Docker image, then publishes `ghcr.io/rahulrddy/portfolio:latest` on successful pushes to `master`. The image targets the Intel NAS (`linux/amd64`).
 
-The Angular build statically prerenders the public landing page; it does not require a Node.js server at runtime. The same Cloudflare gateway routes `/portfolio/` to the existing Nginx container. The Docker build retains its `--base-href /portfolio/`, existing container name and shared `web` network. No deployment configuration, secrets or Cloudflare routing need changing.
+The Angular build statically prerenders the public landing page; it does not require a Node.js server at runtime. The visitor downloads a compact native enhancement module rather than a full Angular hydration runtime. Semantic content, anchors and case disclosures work without JavaScript. Visual interactivity activates only when needed. The same Cloudflare gateway routes `/portfolio/` to the existing Nginx container. The Docker build retains its `--base-href /portfolio/`, existing container name and shared `web` network. No deployment configuration, secrets or Cloudflare routing need changing.
 
 Copy `deploy/docker-compose.yml` to the portfolio directory on the NAS. Once image publication and GHCR access are configured, updates need only:
 
@@ -55,4 +56,4 @@ The typed data service is the editorial source of content. Metrics summarize cla
 
 ## Local quality measurement
 
-A local Lighthouse 13 mobile audit of the prerendered, production-path preview scored 95 performance, 100 accessibility, 100 best practices and 100 SEO (FCP 1.2 s, LCP 1.3 s, CLS 0.001). This is a measured local synthetic audit, not a guarantee of the deployed site score; network conditions, devices and browser versions vary. The final Docker/Nginx image is still tested by GitHub Actions before publication.
+Initial production JS fell from approximately 211 KB to 3.9 KB raw (98% smaller), with no runtime Angular hydration. The initial bundle has a 60 KB warning and 90 KB error budget. Local Lighthouse mobile observations vary with the shared CPU; exact measured reports should be reviewed with the build, not treated as a guarantee of deployed performance. The Docker/Nginx image and browser regressions must pass GitHub Actions before publication.

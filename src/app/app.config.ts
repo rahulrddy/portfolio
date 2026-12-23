@@ -1,7 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
 
-// Static HTML is generated at build time and hydrated on the client.
-export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), provideClientHydration(withIncrementalHydration())]
-};
+// Angular compiles the portfolio to semantic static HTML at build time.
+// Small native progressive-enhancement islands are initialized by main.ts.
+export const appConfig: ApplicationConfig = { providers: [provideBrowserGlobalErrorListeners()] };

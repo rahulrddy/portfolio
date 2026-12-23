@@ -220,7 +220,7 @@ h1 { font-size:clamp(3.4rem,6.42vw,6.6rem); line-height:.91; letter-spacing:-.07
 }
 @supports (animation-timeline: view()) {
   @media(prefers-reduced-motion:no-preference) {
-    .section-heading h2 { animation: section-arrive linear both; animation-timeline:view(); animation-range:entry 0% cover 25%; }
+    .has-scrolled .section-heading h2 { animation: section-arrive linear both; animation-timeline:view(); animation-range:entry 0% cover 25%; }
     @keyframes section-arrive { from { transform:translateY(22px); } to { transform:translateY(0); } }
   }
 }
@@ -246,7 +246,7 @@ h1 { font-size:clamp(3.4rem,6.42vw,6.6rem); line-height:.91; letter-spacing:-.07
 /* Keep the mobile header opaque: visually equivalent at 94–96% alpha without a full-width blur layer. */
 @media(max-width:760px) { .site-header { backdrop-filter:none; background:var(--bg); } }
 @supports (animation-timeline:scroll()) {
-  .read-progress { animation:reading-progress linear both; animation-timeline:scroll(root block); }
+  .has-scrolled .read-progress { animation:reading-progress linear both; animation-timeline:scroll(root block); }
   @keyframes reading-progress { from { transform:scaleX(0) } to { transform:scaleX(1) } }
 }
 
@@ -267,3 +267,8 @@ h1 { font-size:clamp(3.4rem,6.42vw,6.6rem); line-height:.91; letter-spacing:-.07
 @media(max-width:1040px){.hero h1{font-size:clamp(4.4rem,9.1vw,7rem)}}
 @media(max-width:760px){.hero h1{font-size:clamp(5.1rem,15vw,7.4rem)}.case-art svg{width:90%;height:82%;max-width:300px;max-height:145px}}
 @media(max-width:380px){.hero h1{font-size:4.55rem}}
+
+[hidden] { display:none !important; }
+
+/* Avoid constructing below-fold view timelines until the first actual scroll. */
+@media(max-width:760px){architecture-map{content-visibility:auto;contain-intrinsic-block-size:auto 580px}}

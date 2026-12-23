@@ -37,7 +37,7 @@ import { PortfolioDataService } from '../services/portfolio-data.service';
       </div>
       <div class="map-controls" role="group" aria-label="Explore architectural layers">
         @for (layer of layers; track layer.id; let i = $index) {
-          <button type="button" class="map-node" [class.is-active]="activeLayer().id === layer.id" [attr.aria-pressed]="activeLayer().id === layer.id" (pointerenter)="previewLayer($event, layer.id)" (click)="selectLayer(layer.id)">
+          <button type="button" class="map-node" [attr.data-layer]="layer.id" [attr.data-label]="layer.label" [attr.data-description]="layer.description" [class.is-active]="activeLayer().id === layer.id" [attr.aria-pressed]="activeLayer().id === layer.id" (pointerenter)="previewLayer($event, layer.id)" (click)="selectLayer(layer.id)">
             <span class="node-meta"><span>0{{ i + 1 }}</span><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <strong>{{ layer.label }}</strong><small>{{ layer.detail }}</small>
           </button>

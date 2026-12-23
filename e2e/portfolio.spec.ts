@@ -39,10 +39,10 @@ test('architecture drilldown, accessible case study details, filters, theme pers
   await expect(detail).not.toHaveAttribute('open', '');
 
   await page.getByRole('button', { name: 'Frontend & UI craft' }).click();
-  await expect(page.locator('.skill-panel')).toHaveCount(1);
+  await expect(page.locator('.skill-panel:visible')).toHaveCount(1);
   await expect(page.getByText('Type-safe interfaces', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: 'All skills' }).click();
-  await expect(page.locator('.skill-panel')).toHaveCount(3);
+  await expect(page.locator('.skill-panel:visible')).toHaveCount(3);
 
   const html = page.locator('html');
   const current = await html.getAttribute('data-theme');

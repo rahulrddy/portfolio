@@ -32,7 +32,6 @@
 
   <div class="index-strip" aria-hidden="true"><span>01 / IMPACT</span><span>02 / SELECTED WORK</span><span>03 / EXPERIENCE</span><span>04 / TECH STACK</span></div>
 
-  @defer (hydrate on viewport) {
   <section class="section" id="impact" aria-labelledby="impact-title">
     <div class="section-heading"><div><span class="eyebrow">01 / ENGINEERING PHILOSOPHY</span><h2 id="impact-title">Make complexity<br>work for people.</h2></div><p>Good engineering isn't only the code you write. It's the friction you remove, the standards you establish and the experiences you make clearer.</p></div>
     <div class="metrics-grid">
@@ -50,8 +49,6 @@
     <p class="metric-source">Career highlights from my <a [href]="data.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn profile <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>.</p>
   </section>
 
-  }
-  @defer (hydrate never) {
   <section class="section" id="projects" aria-labelledby="work-title">
     <div class="section-heading"><div><span class="eyebrow">02 / SELECTED WORK</span><h2 id="work-title">The work behind<br>the product.</h2></div><p>Five stories about improving the systems, tools and interfaces that make complex products possible. Expand each for the problem, approach and outcome.</p></div>
     <div class="case-list">
@@ -119,29 +116,24 @@
     </ol>
   </section>
 
-  }
-  @defer (hydrate on viewport; hydrate on interaction) {
   <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="section-heading"><div><span class="eyebrow">04 / TECH ECOSYSTEM</span><h2 id="skills-title">From pixels<br>to pipelines.</h2></div><p>A broad technical vocabulary, grounded in the systems and teams I’ve built with. Filter the stack by discipline.</p></div>
     <div class="filter-row" role="group" aria-label="Filter technologies">
-      @for (filter of filters; track filter.id) { <button type="button" [class.active]="selectedSkill() === filter.id" [attr.aria-pressed]="selectedSkill() === filter.id" (click)="filterSkills(filter.id)">{{ filter.title }}</button> }
+      @for (filter of filters; track filter.id) { <button type="button" [attr.data-filter]="filter.id" [class.active]="selectedSkill() === filter.id" [attr.aria-pressed]="selectedSkill() === filter.id" (click)="filterSkills(filter.id)">{{ filter.title }}</button> }
     </div>
     <div class="skills-grid">
       @for (group of data.skills; track group.id) {
         @if(selectedSkill() === 'all' || selectedSkill() === group.id) {
-          <article class="skill-panel" (pointermove)="spotlight($event)" (pointerleave)="resetSpotlight($event)"><span class="eyebrow">CAPABILITY / {{ group.id }}</span><h3>{{ group.title }}</h3><p>{{ group.summary }}</p><div class="skill-pills">@for (skill of group.items; track skill) { <span><span aria-hidden="true">•</span> {{ skill }}</span> }</div></article>
+          <article class="skill-panel" [attr.data-skill]="group.id" (pointermove)="spotlight($event)" (pointerleave)="resetSpotlight($event)"><span class="eyebrow">CAPABILITY / {{ group.id }}</span><h3>{{ group.title }}</h3><p>{{ group.summary }}</p><div class="skill-pills">@for (skill of group.items; track skill) { <span><span aria-hidden="true">•</span> {{ skill }}</span> }</div></article>
         }
       }
     </div>
     <div class="education" id="education"><span class="eyebrow">FOUNDATION / EDUCATION</span><div>@for (item of data.education; track item.degree) { <article><h3>{{ item.degree }}</h3><p>{{ item.institution }}</p></article> }</div></div>
   </section>
 
-  }
-  @defer (hydrate on viewport; hydrate on interaction) {
   <section id="contact" class="contact section" aria-labelledby="contact-title">
     <div class="contact-inner"><span class="eyebrow">05 / START A CONVERSATION</span><h2 id="contact-title">Let’s make<br>something <em>work.</em></h2><p>For engineering opportunities, product conversations and collaboration.</p><div class="contact-actions"><a class="button primary" [href]="'mailto:' + data.email">Send an email <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="button outline" type="button" (click)="copyEmail()">Copy email <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M13 5V3H3v10h2" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><a class="contact-address" [href]="'mailto:' + data.email">{{ data.email }}</a><p role="status" aria-live="polite" class="copy-status">{{ emailStatus() }}</p></div>
     <svg class="footer-art" viewBox="0 0 350 350" aria-hidden="true"><path d="M24 24H214L326 136V326H136L24 214ZM76 76H192L274 158V274H158L76 192ZM132 132H176L218 174V218H174L132 176Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M24 24 76 76 132 132M214 24 192 76 176 132M326 136 274 158 218 174M326 326 274 274 218 218M136 326 158 274 174 218M24 214 76 192 132 176" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
   </section>
-  }
 </main>
 <footer class="site-footer"><div><strong>{{ data.name }}</strong><span>© {{ year }} / Personal portfolio</span></div><nav aria-label="Social links"><a [href]="data.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗︎</a><a [href]="data.github" target="_blank" rel="noopener noreferrer">GitHub ↗︎</a><a href="#main">Back to top ↑</a></nav></footer>
