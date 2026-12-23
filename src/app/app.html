@@ -1,181 +1,129 @@
-<div class="bg-scene" aria-hidden="true">
-  <div class="blob blob-one"></div>
-  <div class="blob blob-two"></div>
-  <div class="blob blob-three"></div>
-  <div class="grid-mask"></div>
-</div>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="wordmark" href="#main" aria-label="Rahul Origanti, home">
+    <svg viewBox="0 0 42 42" width="34" height="34" aria-hidden="true"><path d="M4 4h21L38 17v21H17L4 25Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 30V12h11c4 0 7 3 7 7s-3 6-7 6H12m10 0 8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <span>RAHUL<br>ORIGANTI</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#projects">Work</a><a href="#experience">Experience</a><a href="#skills">Stack</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-label]="mode() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
+    <svg [hidden]="mode() !== 'dark'" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <svg [hidden]="mode() !== 'light'" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20 15.4A8.7 8.7 0 0 1 8.6 4 8.9 8.9 0 1 0 20 15.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>{{ mode() === 'dark' ? 'Light' : 'Dark' }}</span>
+  </button>
+</header>
 
-<main class="portfolio">
-  <header class="top-nav">
-    <p class="brand">{{ name }}</p>
-    <nav class="nav-links">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <section class="hero section">
-    <div class="hero-copy reveal">
-      <p class="eyebrow">Software Engineering Portfolio</p>
-      <h1>{{ name }}</h1>
-      <p class="role-line">
-        {{ title }}
-        <span>at Mastercard</span>
-      </p>
-      <p class="summary">{{ summary }}</p>
-
-      <div class="meta-row">
-        <span>{{ location }}</span>
-        <a [href]="'mailto:' + email">{{ email }}</a>
-        <a [href]="phoneHref">{{ phone }}</a>
+<main id="main" class="layout">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="hero-meta eyebrow"><span class="status-dot"></span> {{ data.title }} / Mastercard</div>
+      <h1 id="hero-title"><span class="sr-only">{{ data.name }} — </span><span class="hero-line">Systems that</span><span class="hero-line">scale.</span><span class="hero-line accent-text">Interfaces that</span><span class="hero-line accent-text">make sense.</span></h1>
+      <p class="hero-intro">I’m <strong>{{ data.name }}.</strong> I build thoughtful digital products at the intersection of frontend craftsmanship, full-stack architecture and developer experience.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#projects">Explore selected work <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 5l10 10M6 15h9V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="button text-button" href="#contact">Get in touch <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#experience">View Experience</a>
-        <a class="btn btn-secondary" href="#projects">Featured Projects</a>
-      </div>
+      <div class="hero-loc"><span class="locator" aria-hidden="true">⊙</span>{{ data.location }} <span class="micro-rule"></span> Engineering since 2016</div>
     </div>
-
-    <aside class="hero-visual reveal" aria-label="Design highlight panel">
-      <p class="visual-title">Engineering Focus Map</p>
-      <p class="visual-subtitle">Senior full-stack engineer with UI-first Angular delivery.</p>
-      <div class="radar">
-        <div class="ring ring-1"></div>
-        <div class="ring ring-2"></div>
-        <div class="ring ring-3"></div>
-        <span class="node node-a">Angular UI</span>
-        <span class="node node-b">TypeScript</span>
-        <span class="node node-c">API Integration</span>
-        <span class="node node-d">Payments</span>
-        <span class="node node-e">Backend APIs</span>
-        <span class="node node-f">CI/CD</span>
-        <span class="node node-g">Testing</span>
-        <span class="node node-h">Performance</span>
-        <span class="core">Product Delivery</span>
-      </div>
-      <div class="focus-list">
-        <span>Component Architecture</span>
-        <span>Design Systems</span>
-        <span>REST & Auth</span>
-        <span>Observability</span>
-      </div>
-    </aside>
+    <architecture-map />
   </section>
 
-  <section class="stats section">
-    @for (stat of quickStats; track stat.label) {
-      <article class="stat-card reveal">
-        <p class="stat-value">{{ stat.value }}</p>
-        <p class="stat-label">{{ stat.label }}</p>
-      </article>
-    }
-  </section>
+  <div class="index-strip" aria-hidden="true"><span>01 / IMPACT</span><span>02 / SELECTED WORK</span><span>03 / EXPERIENCE</span><span>04 / TECH STACK</span></div>
 
-  <section class="section" id="experience">
-    <div class="section-head reveal">
-      <p class="section-kicker">Career Path</p>
-      <h2>Experience Timeline</h2>
-    </div>
-
-    <div class="timeline">
-      @for (item of experience; track item.role + item.company + item.period) {
-        <article class="experience-card reveal">
-          <div class="experience-header">
-            <div>
-              <h3>{{ item.role }}</h3>
-              <p>{{ item.company }} - {{ item.location }}</p>
+  <section class="section" id="impact" aria-labelledby="impact-title">
+    <div class="section-heading"><div><span class="eyebrow">01 / ENGINEERING PHILOSOPHY</span><h2 id="impact-title">Make complexity<br>work for people.</h2></div><p>Good engineering isn't only the code you write. It's the friction you remove, the standards you establish and the experiences you make clearer.</p></div>
+    <div class="metrics-grid">
+      @for (metric of data.metrics; track metric.label; let i = $index) {
+        <article class="metric-tile" [class.coverage-tile]="i === 2" (pointermove)="spotlight($event)" (pointerleave)="resetSpotlight($event)"><div class="metric-index">/ 0{{ i + 1 }}</div><strong>{{ metric.value }}</strong><h3>{{ metric.label }}</h3><p>{{ metric.detail }}</p>
+          @if(i === 2) {
+            <div class="coverage-comparison" aria-label="Unit-test coverage before migration, 23 percent; after migration, 99 percent">
+              <div><span>BEFORE</span><span>23%</span></div><div class="coverage-track"><i style="width:23%"></i></div>
+              <div><span>AFTER</span><span>99%</span></div><div class="coverage-track after"><i style="width:99%"></i></div>
             </div>
-            <span class="period">{{ item.period }}</span>
-          </div>
-
-          <ul class="highlights">
-            @for (point of item.highlights; track point) {
-              <li>{{ point }}</li>
-            }
-          </ul>
-
-          <div class="stack">
-            @for (tech of item.stack; track tech) {
-              <span class="chip">{{ tech }}</span>
-            }
-          </div>
+          }
         </article>
       }
     </div>
+    <p class="metric-source">Career highlights from my <a [href]="data.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn profile <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>.</p>
   </section>
 
-  <section class="section" id="projects">
-    <div class="section-head reveal">
-      <p class="section-kicker">Impact</p>
-      <h2>Highlighted Projects</h2>
-    </div>
-
-    <div class="project-grid">
-      @for (project of projects; track project.title) {
-        <article class="project-card reveal">
-          <p class="project-impact">{{ project.impact }}</p>
-          <h3>{{ project.title }}</h3>
-          <p>{{ project.description }}</p>
-        </article>
+  <section class="section" id="projects" aria-labelledby="work-title">
+    <div class="section-heading"><div><span class="eyebrow">02 / SELECTED WORK</span><h2 id="work-title">The work behind<br>the product.</h2></div><p>Five stories about improving the systems, tools and interfaces that make complex products possible. Expand each for the problem, approach and outcome.</p></div>
+    <div class="case-list">
+      @for (item of data.cases; track item.id) {
+        <details class="case-study" [class]="item.id === 'quality' ? 'featured' : ''" id="case-{{ item.id }}">
+          <summary>
+            <div class="case-art" aria-hidden="true">
+              <svg viewBox="0 0 92 92" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="80" height="80" stroke-opacity=".20"/>
+                <path d="M46 6v80M6 46h80" stroke-opacity=".15" stroke-dasharray="3 4"/>
+                @switch(item.id) {
+                  @case('quality') { <path d="M19 62 35 46 48 54 73 25M19 73h54M19 73V19"/><path d="M62 25h11v11"/><circle cx="35" cy="46" r="3" fill="currentColor"/> }
+                  @case('platform') { <path d="M46 14 75 30v32L46 78 17 62V30ZM17 30l29 16 29-16M46 46v32M31 38v32M60 38v32"/><circle cx="46" cy="14" r="3" fill="currentColor"/> }
+                  @case('payments') { <rect x="17" y="30" width="58" height="34" rx="4"/><path d="M17 40h58M24 54h13M58 24c7-7 15-7 22 0m-18 4c5-4 9-4 14 0"/><circle cx="65" cy="53" r="5"/> }
+                  @case('insurance') { <rect x="26" y="13" width="40" height="66" rx="5"/><path d="M40 19h12M42 71h8M35 35h22v23H35Z"/><path d="M42 48l4 4 8-11"/> }
+                  @default { <circle cx="46" cy="46" r="28"/><circle cx="46" cy="46" r="12"/><path d="M46 18v16M74 46H58M46 74V58M18 46h16M46 46l20-20"/><circle cx="46" cy="46" r="3" fill="currentColor"/> }
+                }
+              </svg>
+            </div>
+            <div class="case-main"><span class="eyebrow">{{ item.label }} <span class="case-company">/ {{ item.company }}</span></span><h3>{{ item.title }}</h3><p>{{ item.summary }}</p></div>
+            <div class="case-metric"><strong>{{ item.metric }}</strong><small>{{ item.metricLabel }}</small></div>
+            <span class="case-open" aria-hidden="true">+</span>
+          </summary>
+          <div class="case-content">
+            <div class="case-flow" aria-label="Illustrative high-level workflow">
+              <div class="eyebrow">CONCEPTUAL WORKFLOW / NOT PRODUCTION ARCHITECTURE</div>
+              <div class="flow-nodes">
+                @for (node of item.system; track node; let idx = $index) {
+                  @if(idx !== 0){<span class="flow-arrow" aria-hidden="true">→</span>}
+                  <span class="flow-node"><small>0{{ idx + 1 }}</small>{{ node }}</span>
+                }
+              </div>
+            </div>
+            <div class="case-detail-grid">
+              <div><h4>01 / The problem</h4><p>{{ item.problem }}</p></div>
+              <div><h4>02 / Approach</h4><p>{{ item.approach }}</p></div>
+              <div><h4>03 / Outcome</h4><p>{{ item.outcome }}</p></div>
+            </div>
+            <div class="tag-list" aria-label="Technologies">
+              @for (tech of item.stack; track tech) { <span>{{ tech }}</span> }
+            </div>
+          </div>
+        </details>
       }
     </div>
+    <p class="metric-source">High-level professional highlights; internal designs, client data and source code are intentionally excluded.</p>
   </section>
 
-  <section class="section" id="skills">
-    <div class="section-head reveal">
-      <p class="section-kicker">Tech Stack</p>
-      <h2>Skills & Capabilities</h2>
-    </div>
+  <section class="section" id="experience" aria-labelledby="career-title">
+    <div class="section-heading"><div><span class="eyebrow">03 / EXPERIENCE</span><h2 id="career-title">A decade.<br>Five chapters.</h2></div><p>Building enterprise software across payments, insurance, financial services and scientific tools — with a frontend-first approach and full-stack ownership.</p></div>
+    <ol class="career-list">
+      @for (item of data.experience; track item.company + item.period; let i = $index) {
+        <li><div class="career-date"><span class="chapter-marker">0{{ i + 1 }}</span><span>{{ item.period }}</span></div><div class="career-role"><h3>{{ item.role }}</h3><strong>{{ item.company }}</strong><div>{{ item.focus }}</div></div><p>{{ item.details }}</p></li>
+      }
+    </ol>
+  </section>
 
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="section-heading"><div><span class="eyebrow">04 / TECH ECOSYSTEM</span><h2 id="skills-title">From pixels<br>to pipelines.</h2></div><p>A broad technical vocabulary, grounded in the systems and teams I’ve built with. Filter the stack by discipline.</p></div>
+    <div class="filter-row" role="group" aria-label="Filter technologies">
+      @for (filter of filters; track filter.id) { <button type="button" [class.active]="selectedSkill() === filter.id" [attr.aria-pressed]="selectedSkill() === filter.id" (click)="filterSkills(filter.id)">{{ filter.title }}</button> }
+    </div>
     <div class="skills-grid">
-      @for (group of skills; track group.title) {
-        <article class="skill-card reveal">
-          <h3>{{ group.title }}</h3>
-          <div class="skill-list">
-            @for (skill of group.items; track skill) {
-              <span class="skill-pill">{{ skill }}</span>
-            }
-          </div>
-        </article>
+      @for (group of data.skills; track group.id) {
+        @if(selectedSkill() === 'all' || selectedSkill() === group.id) {
+          <article class="skill-panel" (pointermove)="spotlight($event)" (pointerleave)="resetSpotlight($event)"><span class="eyebrow">CAPABILITY / {{ group.id }}</span><h3>{{ group.title }}</h3><p>{{ group.summary }}</p><div class="skill-pills">@for (skill of group.items; track skill) { <span><span aria-hidden="true">•</span> {{ skill }}</span> }</div></article>
+        }
       }
     </div>
+    <div class="education" id="education"><span class="eyebrow">FOUNDATION / EDUCATION</span><div>@for (item of data.education; track item.degree) { <article><h3>{{ item.degree }}</h3><p>{{ item.institution }}</p></article> }</div></div>
   </section>
 
-  <section class="section" id="education">
-    <div class="section-head reveal">
-      <p class="section-kicker">Education</p>
-      <h2>Academic Foundation</h2>
-    </div>
-
-    <div class="education-list">
-      @for (item of education; track item.degree + item.period) {
-        <article class="education-card reveal">
-          <h3>{{ item.degree }}</h3>
-          <p>{{ item.institution }}</p>
-          <span>{{ item.period }}</span>
-        </article>
-      }
-    </div>
-  </section>
-
-  <section class="section contact" id="contact">
-    <div class="section-head reveal">
-      <p class="section-kicker">Contact</p>
-    </div>
-
-    <article class="contact-card reveal">
-      <div class="contact-body">
-        <h2>Open to Senior Software Engineering opportunities.</h2>
-        <p class="contact-description">
-          I am available for full-time roles focused on Angular UI engineering, full-stack product development, and enterprise platform modernization. For interviews, project discussions, or collaboration inquiries, please contact me using the details below.
-        </p>
-      </div>
-      <div class="contact-links">
-        <a [href]="'mailto:' + email" aria-label="Email Rahul">{{ email }}</a>
-        <a [href]="phoneHref" aria-label="Call Rahul">{{ phone }}</a>
-      </div>
-    </article>
+  <section id="contact" class="contact section" aria-labelledby="contact-title">
+    <div class="contact-inner"><span class="eyebrow">05 / START A CONVERSATION</span><h2 id="contact-title">Let’s make<br>something <em>work.</em></h2><p>For engineering opportunities, product conversations and collaboration.</p><div class="contact-actions"><a class="button primary" [href]="'mailto:' + data.email">Send an email <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="button outline" type="button" (click)="copyEmail()">Copy email <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M13 5V3H3v10h2" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><a class="contact-address" [href]="'mailto:' + data.email">{{ data.email }}</a><p role="status" aria-live="polite" class="copy-status">{{ emailStatus() }}</p></div>
+    <svg class="footer-art" viewBox="0 0 350 350" aria-hidden="true"><path d="M24 24H214L326 136V326H136L24 214ZM76 76H192L274 158V274H158L76 192ZM132 132H176L218 174V218H174L132 176Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M24 24 76 76 132 132M214 24 192 76 176 132M326 136 274 158 218 174M326 326 274 274 218 218M136 326 158 274 174 218M24 214 76 192 132 176" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
   </section>
 </main>
+<footer class="site-footer"><div><strong>{{ data.name }}</strong><span>© {{ year }} / Personal portfolio</span></div><nav aria-label="Social links"><a [href]="data.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗︎</a><a [href]="data.github" target="_blank" rel="noopener noreferrer">GitHub ↗︎</a><a href="#main">Back to top ↑</a></nav></footer>

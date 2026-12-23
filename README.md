@@ -1,79 +1,58 @@
-# PortfolioNew
+# Rahul Origanti · Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
+A statically prerendered Angular 21 portfolio driven by public professional-profile highlights, with responsive light/dark presentation, interactive engineering practice layers, case study disclosures and a filterable technology ecosystem.
 
-## Run on the NAS with a published image
+## Local development
 
-GitHub Actions builds and tests the Docker image, then publishes
-`ghcr.io/rahulrddy/portfolio:latest` on successful pushes to `master`, following
-the same GitHub Container Registry workflow as Ledger. The image targets the
-Intel NAS (`linux/amd64`).
+Use Node.js 22 (the same major version as the NAS image).
 
-Copy `deploy/docker-compose.yml` to the portfolio directory on the NAS. Once
-the first image is published and GHCR access is configured, updates need only:
+```sh
+npm ci
+npm start
+```
+
+Open the URL printed by Angular. The development base is the root path.
+
+## Production-path preview and testing
+
+```sh
+npm run typecheck
+npm test -- --watch=false
+npm run build -- --configuration production --base-href /portfolio/
+npm run preview
+```
+
+Open `http://127.0.0.1:4178/portfolio/`. The preview server binds only to localhost and reproduces the existing subpath and text-compression contract. Set `PORTFOLIO_PREVIEW_PORT` to choose a different local port. It is a development/test helper, not a replacement for Nginx.
+
+For the end-to-end suite:
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+This suite verifies the real built app, prerendered HTML without JavaScript, responsive widths from 320px to 1920px, keyboard-operable case studies, filter and theme behavior, clipboard copying, reduced motion and relative asset URLs. Use `PORTFOLIO_CHROMIUM` for an independently installed, compatible Chromium binary. The existing GitHub Actions workflow now requires type, unit, and end-to-end checks before building the container.
+
+## Deployment (unchanged)
+
+GitHub Actions builds and tests the Docker image, then publishes `ghcr.io/rahulrddy/portfolio:latest` on successful pushes to `master`. The image targets the Intel NAS (`linux/amd64`).
+
+The Angular build statically prerenders the public landing page; it does not require a Node.js server at runtime. The same Cloudflare gateway routes `/portfolio/` to the existing Nginx container. The Docker build retains its `--base-href /portfolio/`, existing container name and shared `web` network. No deployment configuration, secrets or Cloudflare routing need changing.
+
+Copy `deploy/docker-compose.yml` to the portfolio directory on the NAS. Once image publication and GHCR access are configured, updates need only:
 
 ```sh
 docker compose pull
 docker compose up -d
 ```
 
-The app keeps its `/portfolio/` path, `portfolio` container name, and shared
-`web` network for the existing Cloudflare gateway. See
-[the NAS deployment guide](docs/deploying-to-the-nas.md) for first deployment,
-replacing the current source build, authentication, and rollback.
+See [the NAS deployment guide](docs/deploying-to-the-nas.md) for first deployment, authentication, and rollback.
 
-## Development server
+## Content and accessibility
 
-To start a local development server, run:
+The typed data service is the editorial source of content. Metrics summarize claims Rahul published in his professional profile; they are not third-party audits. Workflow diagrams are conceptual and deliberately exclude internal systems, user data and source code. No external tracking or runtime font requests. Space Grotesk and Inter are self-hosted with OFL license notices in `public/licenses`. The interface respects system theme, remembers explicit theme choice, supports reduced motion and provides semantic keyboard-operable disclosures.
 
-```bash
-ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Local quality measurement
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+A local Lighthouse 13 mobile audit of the prerendered, production-path preview scored 95 performance, 100 accessibility, 100 best practices and 100 SEO (FCP 1.2 s, LCP 1.3 s, CLS 0.001). This is a measured local synthetic audit, not a guarantee of the deployed site score; network conditions, devices and browser versions vary. The final Docker/Nginx image is still tested by GitHub Actions before publication.
