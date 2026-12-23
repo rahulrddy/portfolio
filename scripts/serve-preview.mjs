@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib';
 
 const root = resolve('dist/portfolio/browser');
 const port = Number(process.env.PORTFOLIO_PREVIEW_PORT || 4178);
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json' };
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json', '.pdf': 'application/pdf' };
 const server = createServer(async (req, res) => {
   let path;
   try { path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }

@@ -129,3 +129,51 @@ if (!CSS.supports('animation-timeline:scroll()')) {
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update, { passive: true });
 }
+
+// Decorative ambient motion runs only when visible. It never rotates the
+// selected semantic layer or announces changing states to screen readers.
+// Users can pause it, and system reduced-motion / data-saver preferences win.
+const motionToggle = document.querySelector<HTMLButtonElement>('.motion-toggle');
+const ambientSurfaces = Array.from(document.querySelectorAll<HTMLElement>('[data-ambient]'));
+const visibleSurfaces = new Set<HTMLElement>();
+const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
+const reducedData = matchMedia('(prefers-reduced-data: reduce)');
+let paused = false;
+try { paused = localStorage.getItem('portfolio-motion') === 'paused'; } catch { /* no persistent storage */ }
+function motionAllowed() { return !reducedMotion.matches && !reducedData.matches && !connection?.saveData; }
+function updateAmbientMotion() {
+  const allowed = motionAllowed();
+  for (const surface of ambientSurfaces) surface.classList.toggle('is-running', allowed && !paused && !document.hidden && visibleSurfaces.has(surface));
+  if (!motionToggle) return;
+  if (motionToggle.hidden === allowed) motionToggle.hidden = !allowed;
+  const pressed = String(paused);
+  if (motionToggle.getAttribute('aria-pressed') !== pressed) motionToggle.setAttribute('aria-pressed', pressed);
+  const accessibleLabel = paused ? 'Resume ambient animation' : 'Pause ambient animation';
+  if (motionToggle.getAttribute('aria-label') !== accessibleLabel) motionToggle.setAttribute('aria-label', accessibleLabel);
+  const label = motionToggle.querySelector('span'); const labelText = paused ? 'Resume' : 'Pause';
+  if (label && label.textContent !== labelText) label.textContent = labelText;
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const target = entry.target as HTMLElement;
+      // The large illustrative panel should not wake as its top edge first
+      // peeks into a phone viewport; ambient background still runs immediately.
+      const threshold = target.classList.contains('architecture') ? 0.28 : 0.05;
+      if (entry.isIntersecting && entry.intersectionRatio >= threshold) visibleSurfaces.add(target);
+      else visibleSurfaces.delete(target);
+    }
+    updateAmbientMotion();
+  }, { threshold: [0.05, 0.28] });
+  for (const surface of ambientSurfaces) observer.observe(surface);
+  motionToggle?.addEventListener('click', () => {
+    paused = !paused;
+    try { localStorage.setItem('portfolio-motion', paused ? 'paused' : 'running'); } catch { /* session choice still applies */ }
+    updateAmbientMotion();
+  });
+  document.addEventListener('visibilitychange', updateAmbientMotion);
+  reducedMotion.addEventListener('change', updateAmbientMotion);
+  reducedData.addEventListener('change', updateAmbientMotion);
+  connection?.addEventListener('change', updateAmbientMotion);
+  updateAmbientMotion();
+}

@@ -93,3 +93,64 @@ test('prerendered public content and native case details are readable before Jav
     await context.close();
   }
 });
+
+test('ambient motion is autonomous, keyboard-pausable, persists, and stops offscreen', async ({ page }) => {
+  await page.setViewportSize({width:1440,height:1000});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('./');
+  const field = page.locator('.ambient-field');
+  const stage = page.locator('.architecture');
+  await expect(field).toHaveClass(/is-running/);
+  await expect(stage).toHaveClass(/is-running/);
+  // No hover or pointer input was performed: the background and circuit signals move on their own.
+  const signal = page.locator('.signal-orb--one');
+  const first = await signal.evaluate(el=>getComputedStyle(el).transform);
+  await expect.poll(()=>signal.evaluate(el=>getComputedStyle(el).transform),{timeout:3000}).not.toBe(first);
+  const pause = page.getByRole('button',{name:'Pause ambient animation'});
+  await pause.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button',{name:'Resume ambient animation'})).toHaveAttribute('aria-pressed','true');
+  await expect(field).not.toHaveClass(/is-running/);
+  await expect(stage).not.toHaveClass(/is-running/);
+  await page.reload();
+  await expect(page.getByRole('button',{name:'Resume ambient animation'})).toBeVisible();
+  await page.getByRole('button',{name:'Resume ambient animation'}).click();
+  await expect(field).toHaveClass(/is-running/);
+  await page.getByRole('link',{name:'Contact',exact:true}).click();
+  await expect(field).not.toHaveClass(/is-running/);
+  await expect(stage).not.toHaveClass(/is-running/);
+  await page.getByRole('link',{name:'Rahul Origanti, home'}).click();
+  await expect(field).toHaveClass(/is-running/);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(field).not.toHaveClass(/is-running/);
+  await expect(stage).not.toHaveClass(/is-running/);
+  await expect(page.locator('.motion-toggle')).toBeHidden();
+  expect(await signal.evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+});
+
+test('résumé download uses real PDF at the production subpath', async ({page,request}) => {
+  await page.goto('./');
+  const link = page.getByRole('link',{name:/Download résumé PDF · 1 PAGE/});
+  await expect(link).toHaveAttribute('href','resume.pdf');
+  await expect(link).toHaveAttribute('download','Rahul-Origanti-Resume.pdf');
+  const response = await request.get('/portfolio/resume.pdf');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('application/pdf');
+  expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');
+  const downloadPromise = page.waitForEvent('download');
+  await link.click();
+  const download=await downloadPromise;
+  expect(download.suggestedFilename()).toBe('Rahul-Origanti-Resume.pdf');
+  expect(await download.failure()).toBeNull();
+});
+
+test('mobile background animates on arrival but map waits until meaningfully in view', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('./');
+  await expect(page.locator('.ambient-field')).toHaveClass(/is-running/);
+  await expect(page.locator('.architecture')).not.toHaveClass(/is-running/);
+  await page.locator('.architecture').scrollIntoViewIfNeeded();
+  await expect(page.locator('.architecture')).toHaveClass(/is-running/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

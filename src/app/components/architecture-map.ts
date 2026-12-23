@@ -4,7 +4,7 @@ import { PortfolioDataService } from '../services/portfolio-data.service';
 @Component({
   selector: 'architecture-map',
   template: `
-    <aside class="architecture" aria-label="Interactive engineering practice map" (pointermove)="spotlight($event)" (pointerleave)="reset($event)">
+    <aside class="architecture" data-ambient aria-label="Interactive engineering practice map" (pointermove)="spotlight($event)" (pointerleave)="reset($event)">
       <header class="map-header"><span><span class="map-dot"></span> INTERACTIVE / SYSTEM MAP</span><span>FIG. 01</span></header>
       <div class="map-diagram">
         <svg class="map-lines" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true">
@@ -24,12 +24,16 @@ import { PortfolioDataService } from '../services/portfolio-data.service';
             <path class="signal-path" [class.active]="activeLayer().id === 'delivery'" d="M338 322H280L240 220"/>
           </g>
           <!-- An original, conceptual exploded architecture assembly; not an employer diagram. -->
-          <g class="central-shape" fill="none" stroke="currentColor" stroke-linejoin="round">
+          <g class="ambient-stack"><g class="central-shape" fill="none" stroke="currentColor" stroke-linejoin="round">
             <g class="plate data-plate" [class.layer-focus]="activeLayer().id === 'data'"><path d="M200 196 326 246 200 303 74 246Z" fill="url(#plane)" stroke-opacity=".8"/><path d="M74 246v13l126 58 126-58v-13l-126 57Z" fill="#13284c" stroke-opacity=".45"/><path d="M124 245l76-33 76 33-76 34Z" fill="#1a3561" stroke-opacity=".7"/><ellipse cx="200" cy="245" rx="27" ry="12" fill="none"/><path d="M173 245v10c0 16 54 16 54 0v-10M173 250c0 16 54 16 54 0" fill="none" stroke-width="1.3"/><path d="M100 257l26-12m146 2 28 12" stroke-dasharray="3 4"/></g>
             <g class="plate delivery-plate" [class.layer-focus]="activeLayer().id === 'delivery'"><path d="M200 143 326 195 200 252 74 195Z" fill="url(#plane)" stroke-opacity=".75"/><path d="M74 195v11l126 57 126-57v-11l-126 57Z" fill="#152e52" stroke-opacity=".45"/><path d="M127 199 157 185 184 195 214 181 246 192 274 179" fill="none" stroke-width="1.7"/><g fill="#96c5ff" stroke="none"><circle cx="157" cy="185" r="4"/><circle cx="184" cy="195" r="4"/><circle cx="214" cy="181" r="4"/><circle cx="246" cy="192" r="4"/></g></g>
             <g class="plate service-plate" [class.layer-focus]="activeLayer().id === 'service'"><path d="M200 90 326 142 200 199 74 142Z" fill="url(#plane)" stroke-opacity=".8"/><path d="M74 142v11l126 57 126-57v-11l-126 57Z" fill="#1b365e" stroke-opacity=".45"/><path d="M128 142l31-14 30 13-31 14ZM211 142l31-14 30 13-31 14ZM170 165l31-14 30 13-31 14Z" fill="#324e83" stroke-opacity=".8"/><path d="M159 155l42 11 41-11" fill="none" stroke-dasharray="2 3"/></g>
             <g class="plate interface-plate" [class.layer-focus]="activeLayer().id === 'interface'"><path d="M200 18 326 70 200 127 74 70Z" fill="url(#plane-top)" stroke-opacity=".9" stroke-width="1.5"/><path d="M74 70v11l126 57 126-57V70l-126 57Z" fill="#2f4a77" stroke-opacity=".6"/><path d="M200 34 292 72 200 114 108 72Z" fill="#172c4b" stroke-opacity=".67"/><path d="M124 69l76-34 77 34-77 35Z" fill="#203d67" stroke-opacity=".7"/><path d="M145 72l55-25 57 25-57 26Z" fill="none" stroke-opacity=".8"/><path d="M151 75l22 10 23-10-13-6 22-10 25 11m-33 5 22 11" fill="none" stroke-width="2.5"/><path d="M116 73 200 112 284 73" stroke-opacity=".4"/></g>
             <g fill="none" stroke-dasharray="3 6" opacity=".5"><path d="M74 81v165M326 81v165M200 138v165"/></g>
+          </g></g>
+          <!-- Low-frequency travelling signals, independent of pointer input. -->
+          <g class="map-motion-signal" fill="#c1dcff" stroke="#82b9ff" stroke-width="1">
+            <circle class="signal-orb signal-orb--one" cx="62" cy="38" r="3.2"/><circle class="signal-orb signal-orb--two" cx="338" cy="322" r="2.6"/><circle class="signal-orb signal-orb--three" cx="74" cy="81" r="2.4"/>
           </g>
           <g font-family="monospace" font-size="8" fill="currentColor" opacity=".8"><text x="22" y="25">LAYER / 01</text><text x="315" y="25">01 — 04</text><text x="22" y="344">CONCEPT / NOT TO SCALE</text><text x="311" y="344">RO—26</text></g>
         </svg>
@@ -92,6 +96,13 @@ import { PortfolioDataService } from '../services/portfolio-data.service';
     .plate.layer-focus { opacity:1; transform:translateY(-8px); }
     @media(max-width:520px) { .map-diagram { min-height:0; aspect-ratio:400/350; }.map-node { min-height:73px; }.map-explainer { min-height:118px; } }
     @media(prefers-reduced-motion:reduce) { .plate.layer-focus { transform:none; } }
+    .ambient-stack { transform-box:fill-box; transform-origin:center; }
+    .signal-orb { animation:signal-orbit-one 5.2s cubic-bezier(.4,0,.6,1) infinite; animation-play-state:paused; opacity:.65; }.signal-orb--two { animation-name:signal-orbit-two; animation-duration:6.8s; animation-delay:-2.2s; }.signal-orb--three { animation-name:signal-orbit-three; animation-duration:7.4s; animation-delay:-4s; }
+    .architecture.is-running .signal-orb { animation-play-state:running; will-change:transform,opacity; }
+    @keyframes signal-orbit-one { 0%{transform:translate(0,0);opacity:.25} 20%{opacity:1} 48%{transform:translate(58px,0);opacity:1} 82%{transform:translate(98px,48px);opacity:.9} 100%{transform:translate(98px,48px);opacity:0} }
+    @keyframes signal-orbit-two { 0%{transform:translate(0,0);opacity:0} 14%{opacity:1} 43%{transform:translate(-58px,0);opacity:1} 90%,100%{transform:translate(-98px,-102px);opacity:0} }
+    @keyframes signal-orbit-three { 0%{transform:translate(0,0);opacity:0} 18%{opacity:.9} 88%,100%{transform:translateY(164px);opacity:0} }
+    @media(prefers-reduced-motion:reduce){.ambient-stack,.signal-orb{animation:none!important}.map-motion-signal{display:none}}
     @media(prefers-reduced-motion:reduce){.central-shape{transform:none}.interacted .signal-path.active{animation:none;stroke-dasharray:0}.map-node:hover{transform:none}}
   `]
 })
