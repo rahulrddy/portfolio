@@ -317,3 +317,26 @@ h1 { font-size:clamp(3.4rem,6.42vw,6.6rem); line-height:.91; letter-spacing:-.07
 .ambient-field.is-running .ambient-orbit--one,.ambient-field.is-running .ambient-glow--one,.ambient-field.is-running .ambient-tracer{will-change:transform,opacity}
 @media(max-width:760px){.ambient-glow{animation:none!important}.ambient-tracer--two{display:block;top:625px;bottom:auto;right:27%}.ambient-field.is-running .ambient-orbit--one,.ambient-field.is-running .ambient-glow--one{will-change:auto}}
 @media(prefers-reduced-motion:reduce){.ambient-field.is-running *{will-change:auto}}
+
+/* Atelier polish: elevated editorial typography and deliberate, tactile surfaces.
+   Motion stays in the existing decorative blueprint layer. */
+:root{--paper:#202b40;--halo:rgb(64 102 163 / .10);--shadow-card:rgb(1 9 27 / .16);}
+:root[data-theme="light"]{--paper:#eae2d6;--halo:rgb(81 110 152 / .08);--shadow-card:rgb(54 56 78 / .09);}
+.hero { gap:clamp(32px,5.4vw,78px); min-height:660px; padding-top:42px; padding-bottom:60px; }
+.hero h1 { letter-spacing:-.067em; font-weight:595; font-size:clamp(5.3rem,8.95vw,9.3rem); line-height:.83; }
+.hero h1 .hero-line { line-height:.89; }.hero-declaration { font-weight:510; letter-spacing:-.048em; }.hero-declaration em{letter-spacing:-.045em}
+.hero-meta { letter-spacing:.082em; }.hero-meta .status-dot { box-shadow:0 0 0 4px var(--glow); }.hero-intro { line-height:1.7; }
+.hero-copy { position:relative; }.hero-resume{margin-top:15px;}.resume-link { color:var(--accent); gap:9px; border:1px solid var(--line); border-radius:10px; padding:9px 13px; background:var(--raised); box-shadow:0 4px 15px var(--shadow-card); }.resume-link:hover { border-color:var(--accent); text-decoration:none; }.resume-format{border-left-color:var(--line)}
+.hero-loc{margin-top:15px}.hero-actions .primary{box-shadow:0 5px 16px var(--shadow-card);}.outline,.text-button{background:var(--bg)}
+.site-header{box-shadow:0 1px 0 var(--line);background:var(--header);}.wordmark svg { filter:none; }.site-nav a{font-weight:550;}
+.index-strip{border:1px solid var(--line);border-radius:12px;padding:15px 18px;background:var(--raised);gap:17px;box-shadow:0 6px 20px var(--shadow-card);}
+.section-heading h2{letter-spacing:-.068em;font-weight:585}.section-heading p{max-width:45ch}.section{border-bottom-color:var(--line)}
+.metrics-grid { border-radius:19px; box-shadow:0 12px 34px var(--shadow-card); }.metric-tile.coverage-tile { background:radial-gradient(ellipse at 78% 20%,var(--halo),transparent 68%),var(--raised); }.metric-tile strong{letter-spacing:-.056em;}
+.case-list{gap:22px}.case-study{border-radius:20px;box-shadow:0 7px 24px var(--shadow-card);}.case-study summary{padding:14px;gap:17px}.case-study.featured summary{padding:14px}.case-study.featured{border-color:var(--accent);box-shadow:0 8px 28px var(--shadow-card)}.case-art{border:1px solid #a3c0e32f;box-shadow:inset 0 1px 0 #d7e8ff1c;border-radius:13px;}.case-art::before{background-size:26px 26px;opacity:.78}.case-main h3{letter-spacing:-.045em;font-weight:580}.case-metric strong{letter-spacing:-.05em}.case-open{background:var(--surface-opaque);}.case-content{padding-inline:25px;}.skill-panel{border-radius:16px;box-shadow:0 6px 16px var(--shadow-card)}.career-list{padding-inline:12px 0}.contact { border:1px solid var(--line); box-shadow:0 11px 28px var(--shadow-card); background:linear-gradient(140deg,var(--halo),transparent 60%),var(--paper); border-radius:20px; }.contact h2{letter-spacing:-.056em;}
+@media(min-width:1100px){.case-main{min-height:155px}.case-study:last-child .case-main{min-height:0}.case-metric{min-height:62px;align-self:end}.case-study summary{row-gap:12px}}
+@media(max-width:1040px){.hero h1{font-size:clamp(4.35rem,8.8vw,7rem)}.hero{gap:26px;min-height:0}.hero-declaration{font-size:clamp(1.95rem,3.4vw,3.5rem)}.index-strip{gap:10px}}
+@media(max-width:760px){.hero{display:flex;gap:26px;min-height:0;padding:34px 0 35px}.hero h1{font-size:clamp(5.1rem,14.5vw,7rem);letter-spacing:-.065em}.hero-declaration{font-size:clamp(1.9rem,7.2vw,3rem)}.hero-meta{letter-spacing:.06em}.hero-intro{line-height:1.62}.hero-resume{margin-top:12px}.resume-link{padding:8px 11px}.index-strip{padding:12px 11px;gap:9px}.case-list{gap:15px}.case-study summary,.case-study.featured summary{padding:12px;gap:12px}.case-content{padding-inline:15px}.career-list{padding-inline:0}.contact{border-radius:16px}.section-heading h2{letter-spacing:-.06em}.site-header{box-shadow:0 1px 0 var(--line)}}
+@media(max-width:380px){.hero h1{font-size:4.55rem}.hero-actions{gap:8px}.resume-link{max-width:100%}.resume-format{font-size:.57rem}}
+/* Keep moving signal points in the artwork margins rather than across type. */
+.ambient-tracer--one{top:48px;left:4vw}.ambient-tracer--two{right:5%}
+@media(max-width:760px){.site-header{background:var(--bg)}.ambient-tracer--one{top:10px;left:7%}.ambient-tracer--two{top:602px;right:27%}}
