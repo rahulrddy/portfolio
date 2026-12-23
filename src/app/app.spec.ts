@@ -1,14 +1,16 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, DeferBlockBehavior, DeferBlockState } from '@angular/core/testing';
 import { App } from './app';
+import { appConfig } from './app.config';
 
 describe('App', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [App], providers: appConfig.providers, deferBlockBehavior: DeferBlockBehavior.Manual }).compileComponents();
   });
 
   it('renders the portfolio title and real career facts', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
+    for (const block of await fixture.getDeferBlocks()) await block.render(DeferBlockState.Complete);
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('h1')?.textContent).toContain('Rahul Origanti');
     expect(root.textContent).toContain('23 → 99%');
@@ -18,6 +20,8 @@ describe('App', () => {
 
   it('selects a skill category and renders only matching details', async () => {
     const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    for (const block of await fixture.getDeferBlocks()) await block.render(DeferBlockState.Complete);
     fixture.componentInstance.filterSkills('frontend');
     fixture.detectChanges();
     await fixture.whenStable();

@@ -18,20 +18,21 @@
 <main id="main" class="layout">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <div class="hero-meta eyebrow"><span class="status-dot"></span> {{ data.title }} / Mastercard</div>
-      <h1 id="hero-title"><span class="sr-only">{{ data.name }} — </span><span class="hero-line">Systems that</span><span class="hero-line">scale.</span><span class="hero-line accent-text">Interfaces that</span><span class="hero-line accent-text">make sense.</span></h1>
-      <p class="hero-intro">I’m <strong>{{ data.name }}.</strong> I build thoughtful digital products at the intersection of frontend craftsmanship, full-stack architecture and developer experience.</p>
+      <div class="hero-meta eyebrow"><span class="status-dot"></span> {{ data.title }} · Mastercard <span class="edition"> / EST. 2016</span></div>
+      <h1 id="hero-title"><span class="hero-line">Rahul</span>{{ " " }}<span class="hero-line">Origanti<span class="accent-text">.</span></span></h1><p class="hero-declaration"><span>Engineering clarity</span><br><em>into complexity.</em></p>
+      <p class="hero-intro">I build dependable, human-centered products across <strong>payments, frontend architecture and engineering systems.</strong> A decade of turning complex technology into better experiences.</p>
       <div class="hero-actions">
         <a class="button primary" href="#projects">Explore selected work <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 5l10 10M6 15h9V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="button text-button" href="#contact">Get in touch <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="hero-loc"><span class="locator" aria-hidden="true">⊙</span>{{ data.location }} <span class="micro-rule"></span> Engineering since 2016</div>
+      <div class="hero-loc"><span class="locator" aria-hidden="true">⊙</span>{{ data.location }} <span class="micro-rule"></span> Open to engineering conversations</div>
     </div>
     <architecture-map />
   </section>
 
   <div class="index-strip" aria-hidden="true"><span>01 / IMPACT</span><span>02 / SELECTED WORK</span><span>03 / EXPERIENCE</span><span>04 / TECH STACK</span></div>
 
+  @defer (hydrate on viewport) {
   <section class="section" id="impact" aria-labelledby="impact-title">
     <div class="section-heading"><div><span class="eyebrow">01 / ENGINEERING PHILOSOPHY</span><h2 id="impact-title">Make complexity<br>work for people.</h2></div><p>Good engineering isn't only the code you write. It's the friction you remove, the standards you establish and the experiences you make clearer.</p></div>
     <div class="metrics-grid">
@@ -49,24 +50,36 @@
     <p class="metric-source">Career highlights from my <a [href]="data.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn profile <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>.</p>
   </section>
 
+  }
+  @defer (hydrate never) {
   <section class="section" id="projects" aria-labelledby="work-title">
     <div class="section-heading"><div><span class="eyebrow">02 / SELECTED WORK</span><h2 id="work-title">The work behind<br>the product.</h2></div><p>Five stories about improving the systems, tools and interfaces that make complex products possible. Expand each for the problem, approach and outcome.</p></div>
     <div class="case-list">
       @for (item of data.cases; track item.id) {
         <details class="case-study" [class]="item.id === 'quality' ? 'featured' : ''" id="case-{{ item.id }}">
           <summary>
-            <div class="case-art" aria-hidden="true">
-              <svg viewBox="0 0 92 92" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="6" width="80" height="80" stroke-opacity=".20"/>
-                <path d="M46 6v80M6 46h80" stroke-opacity=".15" stroke-dasharray="3 4"/>
+            <div class="case-art" aria-hidden="true"><span class="art-index">FIG. {{ item.label.slice(0,2) }}</span>
+              <svg viewBox="0 0 300 124" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="12" y="9" width="276" height="106" rx="7" stroke-opacity=".17"/>
+                <path d="M12 62h276M150 9v106" stroke-opacity=".13" stroke-dasharray="3 4"/>
                 @switch(item.id) {
-                  @case('quality') { <path d="M19 62 35 46 48 54 73 25M19 73h54M19 73V19"/><path d="M62 25h11v11"/><circle cx="35" cy="46" r="3" fill="currentColor"/> }
-                  @case('platform') { <path d="M46 14 75 30v32L46 78 17 62V30ZM17 30l29 16 29-16M46 46v32M31 38v32M60 38v32"/><circle cx="46" cy="14" r="3" fill="currentColor"/> }
-                  @case('payments') { <rect x="17" y="30" width="58" height="34" rx="4"/><path d="M17 40h58M24 54h13M58 24c7-7 15-7 22 0m-18 4c5-4 9-4 14 0"/><circle cx="65" cy="53" r="5"/> }
-                  @case('insurance') { <rect x="26" y="13" width="40" height="66" rx="5"/><path d="M40 19h12M42 71h8M35 35h22v23H35Z"/><path d="M42 48l4 4 8-11"/> }
-                  @default { <circle cx="46" cy="46" r="28"/><circle cx="46" cy="46" r="12"/><path d="M46 18v16M74 46H58M46 74V58M18 46h16M46 46l20-20"/><circle cx="46" cy="46" r="3" fill="currentColor"/> }
+                  @case('quality') {
+                    <g transform="translate(34 18)"><path d="M0 84h232M0 84V4" stroke-opacity=".7"/><path d="M0 20h232M0 42h232M0 64h232" stroke-opacity=".15" stroke-dasharray="3 4"/><rect x="38" y="65" width="40" height="19" rx="2" fill="currentColor" fill-opacity=".34"/><rect x="148" y="5" width="40" height="79" rx="2" fill="currentColor" fill-opacity=".75"/><path d="M60 47 104 31l50-19m-12-1 12 1-4 12" stroke-width="1.8"/><g font-family="monospace" font-size="11" stroke="none" fill="currentColor"><text x="41" y="58">23%</text><text x="150" y="2">99%</text><text x="35" y="100">BEFORE</text><text x="149" y="100">AFTER</text></g></g>
+                  }
+                  @case('platform') {
+                    <g transform="translate(22 24)"><rect width="73" height="70" rx="5" fill="currentColor" fill-opacity=".07"/><path d="M0 15h73M9 7h3m4 0h3m4 0h3"/><path d="M9 26h55M9 37h35M9 48h44" stroke-opacity=".6"/><rect x="9" y="56" width="30" height="7" rx="2" fill="currentColor" fill-opacity=".45"/><path d="M77 35h18m-5-4 5 4-5 4"/><rect x="99" y="11" width="57" height="47" rx="5" fill="currentColor" fill-opacity=".08"/><path d="M112 34l9 8 21-18" stroke-width="2"/><path d="M160 35h18m-5-4 5 4-5 4"/><rect x="182" width="73" height="70" rx="5" fill="currentColor" fill-opacity=".07"/><path d="M192 14h53m-53 14h53m-53 14h53m-53 14h53" stroke-opacity=".6"/><g fill="currentColor" stroke="none" font-family="monospace" font-size="7"><text x="0" y="85">REQUEST</text><text x="99" y="85">APPROVAL</text><text x="182" y="85">PROVISIONED</text></g></g>
+                  }
+                  @case('payments') {
+                    <g transform="translate(25 16)"><rect x="0" y="25" width="112" height="64" rx="8" fill="currentColor" fill-opacity=".09" transform="rotate(-7 56 57)"/><rect x="20" y="13" width="112" height="64" rx="8" fill="#214c58"/><path d="M35 49h80M35 61h28"/><rect x="36" y="28" width="17" height="13" rx="2" fill="currentColor" fill-opacity=".5"/><circle cx="111" cy="60" r="8"/><path d="M140 45h31m-6-6 6 6-6 6" stroke-dasharray="3 3"/><rect x="179" y="1" width="59" height="94" rx="8" fill="currentColor" fill-opacity=".08"/><rect x="186" y="25" width="45" height="29" rx="3" fill="currentColor" fill-opacity=".15"/><path d="M187 34h43m-34 11h16M200 64l7 7 12-12M201 86h16" stroke-width="1.8"/><g fill="currentColor" stroke="none" font-family="monospace" font-size="7"><text x="30" y="108">ISSUER CONFIGURATION</text><text x="180" y="108">DIGITAL WALLET</text></g></g>
+                  }
+                  @case('insurance') {
+                    <g transform="translate(29 14)"><rect x="0" y="8" width="113" height="74" rx="6" fill="currentColor" fill-opacity=".08"/><path d="M0 22h113M7 15h3m3 0h3m3 0h3"/><rect x="10" y="33" width="43" height="12" rx="3" stroke-opacity=".7"/><rect x="10" y="50" width="43" height="12" rx="3" stroke-opacity=".7"/><rect x="65" y="33" width="36" height="29" rx="3" fill="currentColor" fill-opacity=".13"/><path d="M119 46h43m-6-5 6 5-6 5"/><rect x="169" width="61" height="94" rx="8" fill="currentColor" fill-opacity=".12"/><path d="M181 15h37m-41 12h45m-45 12h45m-45 12h45" stroke-opacity=".7"/><rect x="178" y="63" width="44" height="14" rx="3" fill="currentColor" fill-opacity=".27"/><path d="M193 70l5 4 8-8"/><g fill="currentColor" stroke="none" font-family="monospace" font-size="7"><text x="10" y="105">WEB / REST</text><text x="170" y="105">MOBILE / FLUTTER</text></g></g>
+                  }
+                  @default {
+                    <g transform="translate(35 14)"><rect width="230" height="96" rx="6" fill="currentColor" fill-opacity=".07"/><path d="M0 16h230M53 16v80M10 8h3m4 0h3m4 0h3M10 29h32m-32 13h22m-22 13h27m-27 13h20" stroke-opacity=".62"/><rect x="64" y="27" width="95" height="57" rx="3" fill="currentColor" fill-opacity=".13"/><path d="M72 76l20-17 17 8 19-23 23 7" stroke-width="2"/><rect x="171" y="27" width="48" height="25" rx="3"/><rect x="171" y="59" width="48" height="25" rx="3"/><path d="M180 38h29m-29 32h29" stroke-opacity=".7"/></g>
+                  }
                 }
-              </svg>
+              </svg><span class="art-caption">{{ item.company }} / CONCEPT STUDY</span>
             </div>
             <div class="case-main"><span class="eyebrow">{{ item.label }} <span class="case-company">/ {{ item.company }}</span></span><h3>{{ item.title }}</h3><p>{{ item.summary }}</p></div>
             <div class="case-metric"><strong>{{ item.metric }}</strong><small>{{ item.metricLabel }}</small></div>
@@ -106,6 +119,8 @@
     </ol>
   </section>
 
+  }
+  @defer (hydrate on viewport; hydrate on interaction) {
   <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="section-heading"><div><span class="eyebrow">04 / TECH ECOSYSTEM</span><h2 id="skills-title">From pixels<br>to pipelines.</h2></div><p>A broad technical vocabulary, grounded in the systems and teams I’ve built with. Filter the stack by discipline.</p></div>
     <div class="filter-row" role="group" aria-label="Filter technologies">
@@ -121,9 +136,12 @@
     <div class="education" id="education"><span class="eyebrow">FOUNDATION / EDUCATION</span><div>@for (item of data.education; track item.degree) { <article><h3>{{ item.degree }}</h3><p>{{ item.institution }}</p></article> }</div></div>
   </section>
 
+  }
+  @defer (hydrate on viewport; hydrate on interaction) {
   <section id="contact" class="contact section" aria-labelledby="contact-title">
     <div class="contact-inner"><span class="eyebrow">05 / START A CONVERSATION</span><h2 id="contact-title">Let’s make<br>something <em>work.</em></h2><p>For engineering opportunities, product conversations and collaboration.</p><div class="contact-actions"><a class="button primary" [href]="'mailto:' + data.email">Send an email <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="button outline" type="button" (click)="copyEmail()">Copy email <svg class="button-arrow" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M13 5V3H3v10h2" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><a class="contact-address" [href]="'mailto:' + data.email">{{ data.email }}</a><p role="status" aria-live="polite" class="copy-status">{{ emailStatus() }}</p></div>
     <svg class="footer-art" viewBox="0 0 350 350" aria-hidden="true"><path d="M24 24H214L326 136V326H136L24 214ZM76 76H192L274 158V274H158L76 192ZM132 132H176L218 174V218H174L132 176Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M24 24 76 76 132 132M214 24 192 76 176 132M326 136 274 158 218 174M326 326 274 274 218 218M136 326 158 274 174 218M24 214 76 192 132 176" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
   </section>
+  }
 </main>
 <footer class="site-footer"><div><strong>{{ data.name }}</strong><span>© {{ year }} / Personal portfolio</span></div><nav aria-label="Social links"><a [href]="data.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗︎</a><a [href]="data.github" target="_blank" rel="noopener noreferrer">GitHub ↗︎</a><a href="#main">Back to top ↑</a></nav></footer>

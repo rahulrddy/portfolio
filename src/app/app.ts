@@ -30,6 +30,8 @@ export class App {
     try { saved = view.localStorage.getItem('portfolio-theme'); } catch { /* Storage may be disabled. */ }
     this.mode.set(saved === 'light' || saved === 'dark' ? saved : (view.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
     this.document.documentElement.dataset['theme'] = this.mode();
+    // Use a compositor scroll timeline where available; JS only for older browsers.
+    if (view.CSS?.supports('animation-timeline:scroll()')) return;
     let frame = 0;
     const updateProgress = () => {
       if (frame) return;
