@@ -81,6 +81,11 @@ while IFS= read -r asset; do
     esac
 done < "$test_dir/assets"
 
+# The downloadable public résumé must be a real PDF rather than fallback HTML.
+curl -fsS -D "$test_dir/headers" "$url/portfolio/resume.pdf" -o "$test_dir/resume.pdf"
+grep -Ei '^content-type: application/pdf' "$test_dir/headers" >/dev/null
+[ "$(head -c 5 "$test_dir/resume.pdf")" = '%PDF-' ]
+
 docker exec "$container" nginx -t
 docker exec "$container" wget -q -O /dev/null http://127.0.0.1/portfolio/
 echo 'Image OK: page, redirects, client routes, assets and health probe.'

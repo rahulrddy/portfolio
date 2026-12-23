@@ -272,3 +272,48 @@ h1 { font-size:clamp(3.4rem,6.42vw,6.6rem); line-height:.91; letter-spacing:-.07
 
 /* Avoid constructing below-fold view timelines until the first actual scroll. */
 @media(max-width:760px){architecture-map{content-visibility:auto;contain-intrinsic-block-size:auto 580px}}
+
+/* Original living blueprint. CSS-only/compositor-friendly transforms and opacity;
+   no canvas, network assets, timers, or perpetual JavaScript render loop. */
+.hero { isolation:isolate; }
+.ambient-field { position:absolute; z-index:-1; inset:0 -4vw; overflow:hidden; color:#5a80b6; pointer-events:none; mask-image:linear-gradient(180deg,transparent,#000 10%,#000 87%,transparent); }
+:root[data-theme="light"] .ambient-field { color:#6684b3; }
+.ambient-grid { position:absolute; inset:0; width:100%; height:100%; opacity:.48; }
+:root[data-theme="light"] .ambient-grid { opacity:.30; }
+.ambient-orbit { position:absolute; width:58%; height:62%; border:1px solid currentColor; border-radius:50%; opacity:.15; transform:rotate(-21deg); animation:ambient-drift 16s ease-in-out infinite alternate; animation-play-state:paused; }
+.ambient-orbit::before,.ambient-orbit::after { content:''; position:absolute; inset:9%; border:1px dashed currentColor; border-radius:50%; }
+.ambient-orbit::after { inset:22%; border-style:solid; opacity:.55; }
+.ambient-orbit--one { top:5%; left:-18%; }.ambient-orbit--two { right:-10%; bottom:5%; animation-delay:-8s; animation-direction:alternate-reverse; opacity:.12; }
+.ambient-glow { position:absolute; width:42%; height:45%; border-radius:50%; background:radial-gradient(ellipse,currentColor,transparent 68%); opacity:.12; animation:ambient-glow-drift 18s ease-in-out infinite alternate; animation-play-state:paused; }
+.ambient-glow--one { top:0; left:25%; }.ambient-glow--two { right:4%; bottom:2%; animation-delay:-7s; opacity:.08; }
+.ambient-tracer { position:absolute; width:6px; height:6px; background:#a9ceff; border-radius:50%; box-shadow:0 0 0 4px #a9ceff24; opacity:.48; animation:ambient-trace 9s linear infinite; animation-play-state:paused; }
+:root[data-theme="light"] .ambient-tracer { background:#32599e; box-shadow:0 0 0 4px #32599e21; }
+.ambient-tracer--one { top:12%; left:9%; }.ambient-tracer--two { bottom:13%; right:27%; animation-direction:reverse; animation-delay:-4s; }
+.ambient-field.is-running .ambient-orbit,.ambient-field.is-running .ambient-glow,.ambient-field.is-running .ambient-tracer { animation-play-state:running; }
+@keyframes ambient-drift { from{transform:translate3d(-2%,0,0) rotate(-21deg)}to{transform:translate3d(7%,7%,0) rotate(-12deg)} }
+@keyframes ambient-glow-drift { from{transform:translate3d(-10%,0,0);opacity:.07}to{transform:translate3d(12%,7%,0);opacity:.15} }
+@keyframes ambient-trace { 0%{transform:translate3d(0,0,0);opacity:0}12%,70%{opacity:.6}100%{transform:translate3d(125px,0,0);opacity:0} }
+.hero-resume{margin-top:17px}.resume-link{display:inline-flex;gap:9px;align-items:center;color:var(--accent);font-size:.9rem;font-weight:650;text-decoration:none;min-height:44px;padding:8px 0}.resume-link:hover{text-decoration:underline;text-underline-offset:4px}.resume-format{font:500 .63rem var(--mono);color:var(--subtle);border-left:1px solid var(--line);padding-left:9px;letter-spacing:.04em}.contact-resume{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:650;min-height:44px;text-underline-offset:4px;margin-top:12px;margin-right:18px}.hero-loc{margin-top:9px}
+@media(max-width:760px){.ambient-field{inset:0 -5vw}.ambient-grid{opacity:.28}.ambient-orbit{width:90%;height:40%;opacity:.09}.ambient-orbit--one{left:-42%;top:3%}.ambient-orbit--two{right:-38%;bottom:7%}.ambient-glow{width:62%;height:35%;opacity:.075}.ambient-tracer--one{top:3.3%;left:7%}.ambient-tracer--two{display:none}.hero-resume{margin-top:10px}.hero-loc{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.ambient-field *{animation:none!important}.ambient-tracer{display:none}}
+/* Pause remains available in the sticky navigation, including on a small screen. */
+.header-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}.motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--raised);color:var(--text);border-radius:99px;padding:8px 12px;font-size:.75rem;cursor:pointer}.motion-toggle svg{color:var(--accent)}.motion-toggle:hover{border-color:var(--accent)}.motion-toggle .motion-play-icon{display:none}.motion-toggle[aria-pressed="true"] .motion-play-icon{display:inline}.motion-toggle[aria-pressed="true"] .motion-pause-icon{display:none}
+@media(max-width:760px){.header-controls{gap:6px}.motion-toggle{padding:8px;min-width:44px}.motion-toggle span{display:none}.theme-toggle{min-width:80px;padding:9px 12px}}
+/* Stable geometry independent of late font loading/hero height; keep moving artwork
+   isolated from document layout. Mobile animates an opacity glow and tiny tracer
+   while orbit geometry is static: no large moving bounds on constrained devices. */
+.ambient-field{contain:layout paint;overflow:clip}
+.ambient-orbit{height:auto;width:min(58vw,810px);aspect-ratio:1.24;will-change:auto}
+.ambient-orbit--one{top:32px;left:-18vw}.ambient-orbit--two{top:clamp(320px,36vw,520px);bottom:auto;right:-10vw}
+.ambient-glow{height:auto;width:min(42vw,590px);aspect-ratio:1.25}.ambient-glow--two{bottom:auto;top:clamp(350px,40vw,560px)}
+.header-controls{min-width:186px;justify-content:flex-end}
+@media(max-width:760px){.header-controls{min-width:133px}.ambient-orbit{width:min(90vw,540px);aspect-ratio:.86;animation:none!important;transform:rotate(-21deg)}.ambient-orbit--one{top:54px;left:-42vw}.ambient-orbit--two{top:640px;right:-38vw}.ambient-glow{width:62vw;aspect-ratio:1.2;animation-name:ambient-glow-small}.ambient-glow--one{top:70px}.ambient-glow--two{top:630px;bottom:auto}.ambient-tracer--one{top:34px}}
+@keyframes ambient-glow-small{from{opacity:.055}to{opacity:.125}}
+@media(max-width:760px){.ambient-field{mask-image:none}.ambient-grid{mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 85%,transparent)}}
+/* Keep the SVG assembly crisp and animate only small signal markers. Layer the
+   autonomous backdrop efficiently; no nested mask over the moving surfaces. */
+.ambient-field{mask-image:none}.ambient-grid{mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 87%,transparent)}
+.ambient-orbit--two,.ambient-glow--two{animation:none}
+.ambient-field.is-running .ambient-orbit--one,.ambient-field.is-running .ambient-glow--one,.ambient-field.is-running .ambient-tracer{will-change:transform,opacity}
+@media(max-width:760px){.ambient-glow{animation:none!important}.ambient-tracer--two{display:block;top:625px;bottom:auto;right:27%}.ambient-field.is-running .ambient-orbit--one,.ambient-field.is-running .ambient-glow--one{will-change:auto}}
+@media(prefers-reduced-motion:reduce){.ambient-field.is-running *{will-change:auto}}

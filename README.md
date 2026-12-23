@@ -57,3 +57,9 @@ The typed data service is the editorial source of content. Metrics summarize cla
 ## Local quality measurement
 
 Initial production JS fell from approximately 211 KB to 3.9 KB raw (98% smaller), with no runtime Angular hydration. The initial bundle has a 60 KB warning and 90 KB error budget. Local Lighthouse mobile observations vary with the shared CPU; exact measured reports should be reviewed with the build, not treated as a guarantee of deployed performance. The Docker/Nginx image and browser regressions must pass GitHub Actions before publication.
+
+## Public résumé and ambient motion
+
+The one-page public résumé at `public/resume.pdf` includes only the public portfolio's reviewed professional facts and public contact links. Do not substitute private résumé files, unpublished employer metrics, or personal contact details. To regenerate after a reviewed content update, run `python scripts/generate-public-resume.py` with ReportLab and Liberation Sans installed; visually inspect the one-page PDF and verify extractable text. The production image serves it at `/portfolio/resume.pdf` with a short revalidation cache policy.
+
+Ambient blueprint and architectural signals are decorative, require no third-party assets, and are paused offscreen, when the tab is hidden, or when reduced-motion/data-saving preferences apply. The accessible Pause/Resume control remembers the choice. With JavaScript unavailable, the background artwork and all professional content remain visible without motion.
